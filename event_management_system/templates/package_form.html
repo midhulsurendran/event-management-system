@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>{{ action }} Package</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container" style="max-width: 600px;">
+        <h2>{{ action }} Package</h2>
+        
+        <form method="POST">
+            <label>Package Name:</label>
+            <input type="text" name="name" value="{{ pkg['name'] if pkg else '' }}" required placeholder="e.g. Luxury Wedding">
+
+            <label>Price (₹):</label>
+            <input type="number" name="price" value="{{ pkg['price'] if pkg else '' }}" required placeholder="e.g. 50000">
+
+            <label>Short Description:</label>
+            <input type="text" name="description" value="{{ pkg['description'] if pkg else '' }}" required placeholder="e.g. Best for large gatherings">
+
+            <label>Included Items (Separate by ' | '):</label>
+            <textarea name="features" rows="5" required placeholder="e.g. Welcome Drinks | DJ Night | 3-Course Meal | Decoration">{{ pkg['features'] if pkg else '' }}</textarea>
+            <small style="color: #666;">Tip: Use the pipe symbol " | " to separate items.</small>
+
+            <label>Image URL:</label>
+            <input type="text" name="image_url" value="{{ pkg['image_url'] if pkg else '' }}" required placeholder="https://example.com/image.jpg">
+
+            <button type="submit" class="btn btn-approve" style="width: 100%; margin-top: 20px;">Save Package</button>
+        </form>
+        
+        <br>
+        <a href="/admin/packages" style="display: block; text-align: center;">Cancel</a>
+    </div>
+</body>
+</html>

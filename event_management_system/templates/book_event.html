@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Event - EMS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container" style="max-width: 700px;">
+        <h2>Book Your Event</h2>
+
+        <form action="/book" method="POST">
+            
+            <label>Event Type:</label>
+            <select name="event_type" id="event_type" required>
+                <option value="" data-price="0" disabled selected>Select Event Type</option>
+                {% for p in packages_list %}
+                    <option value="{{ p['name'] }}" data-price="{{ p['price'] }}">{{ p['name'] }} (Base: ₹{{ p['price'] }})</option>
+                {% else %}
+                    <option value="Custom Event" data-price="5000">Custom Event</option>
+                {% endfor %}
+            </select>
+
+            <div style="display: flex; gap: 20px;">
+                <div style="flex: 1;">
+                    <label>Date:</label>
+                    <input type="date" name="date" required>
+                </div>
+                <div style="flex: 1;">
+                    <label>Guests:</label>
+                    <input type="number" name="guests" placeholder="100" min="1" required>
+                </div>
+            </div>
+
+            <label>Venue Location:</label>
+            <input type="text" name="venue" placeholder="e.g. Town Hall" required>
+
+            <label>Food Package:</label>
+            <select name="package" required>
+                <option value="Veg">Vegetarian (₹300/plate)</option>
+                <option value="NonVeg">Non-Vegetarian (₹500/plate)</option>
+            </select>
+
+            <label>Add-on Services:</label>
+            <div style="background: #f9f9f9; padding: 15px; border: 1px solid #ddd; border-radius: 5px;">
+                <label style="display: inline-flex; align-items: center; margin-right: 15px;">
+                    <input type="checkbox" name="services" value="Decoration"> Decoration (+₹10k)
+                </label>
+                <label style="display: inline-flex; align-items: center; margin-right: 15px;">
+                    <input type="checkbox" name="services" value="Music"> Music (+₹5k)
+                </label>
+                <label style="display: inline-flex; align-items: center;">
+                    <input type="checkbox" name="services" value="Photography"> Camera (+₹8k)
+                </label>
+            </div>
+
+            <label style="margin-top: 20px; color: #d35400;">Specific Requirements / Notes:</label>
+            <textarea name="specifications" rows="4" placeholder="Tell us more... (e.g. 'I want a Blue color theme', 'No peanuts in food')" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;"></textarea>
+
+            <label>Payment Plan (EMI):</label>
+            <select name="emi_months" required>
+                <option value="1">Full Payment</option>
+                <option value="3">3 Months EMI</option>
+                <option value="6">6 Months EMI</option>
+            </select>
+
+            <div id="price-display" style="background: #e8f5e9; padding: 15px; margin-top: 15px; border-radius: 8px; font-weight: bold; color: #2e7d32; border: 2px solid #a5d6a7; text-align: center;">
+                Estimated Total: ₹5000
+            </div>
+
+            <button type="submit" style="margin-top: 20px;">Confirm Booking</button>
+        </form>
+        
+        <br>
+        <a href="/dashboard" style="display: block; text-align: center;">Cancel</a>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

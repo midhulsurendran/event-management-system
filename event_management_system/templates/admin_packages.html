@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Manage Packages - Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container" style="max-width: 1000px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2>Manage Packages</h2>
+            <div>
+                <a href="/admin/package/add" class="btn btn-approve">＋ Add New Package</a>
+                <a href="/admin" class="btn" style="background: #666;">Back to Dashboard</a>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}<div class="msg success">{{ messages[0] }}</div>{% endif %}
+        {% endwith %}
+
+        <table style="width: 100%;">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Items (Features)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in packages %}
+                <tr>
+                    <td><img src="{{ p['image_url'] }}" width="60" style="border-radius: 4px;"></td>
+                    <td><strong>{{ p['name'] }}</strong></td>
+                    <td>₹{{ p['price'] }}</td>
+                    <td style="font-size: 0.9em; color: #555;">{{ p['features'][:50] }}...</td>
+                    <td>
+                        <a href="/admin/package/edit/{{ p['id'] }}" class="btn btn-edit" style="padding: 5px 10px; font-size: 0.8em;">Edit</a>
+                        <a href="/admin/package/delete/{{ p['id'] }}" class="btn btn-reject" style="padding: 5px 10px; font-size: 0.8em;" onclick="return confirm('Are you sure?');">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

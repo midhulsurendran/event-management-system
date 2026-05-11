@@ -1,0 +1,254 @@
+/* --- 1. GLOBAL VARIABLES & ANIMATIONS --- */
+:root {
+    --primary: #667eea;
+    --secondary: #764ba2;
+    --accent: #fbc2eb;
+    --dark: #2d3436;
+    --light: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.95);
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+/* Background Animation (Flowing Colors) */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Fade In Up (For Cards/Containers) */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Slide In Left (For Inputs) */
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Pulse (For CTA Buttons) */
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7); }
+    70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(102, 126, 234, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(102, 126, 234, 0); }
+}
+
+/* --- 2. BODY & STRUCTURE --- */
+body {
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    color: var(--dark);
+    /* Animated Gradient Background */
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Glassmorphism Container */
+.container, .login-card, .card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: var(--shadow);
+    padding: 40px;
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+    
+    /* Animation on Load */
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Center content for Login/Register pages */
+body:has(.login-card) {
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- 3. TYPOGRAPHY --- */
+h1, h2, h3 {
+    color: #4a4a4a;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* Underline Animation for Headings */
+h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    margin-top: 8px;
+    border-radius: 2px;
+    transition: width 0.3s;
+}
+
+h2:hover::after {
+    width: 100px; /* Expands on hover */
+}
+
+/* --- 4. FORMS & INPUTS --- */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+input, select, textarea {
+    padding: 15px;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    font-size: 1rem;
+    background: #fdfdfd;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    
+    /* Staggered Animation for inputs */
+    animation: slideInLeft 0.5s ease-out forwards;
+    opacity: 0; /* Hidden initially */
+}
+
+/* Add delays so inputs appear one by one */
+input:nth-child(1) { animation-delay: 0.1s; }
+input:nth-child(2) { animation-delay: 0.2s; }
+input:nth-child(3) { animation-delay: 0.3s; }
+select { animation-delay: 0.2s; }
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--primary);
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.2);
+    transform: scale(1.02); /* Slight zoom on focus */
+    outline: none;
+}
+
+/* --- 5. BUTTONS --- */
+button, .btn {
+    padding: 15px 30px;
+    background-image: linear-gradient(to right, var(--primary) 0%, var(--secondary) 51%, var(--primary) 100%);
+    background-size: 200% auto;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.5s;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+button:hover, .btn:hover {
+    background-position: right center; /* Moves the gradient */
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Specific Button Colors */
+.btn-approve { background-image: linear-gradient(to right, #11998e, #38ef7d); }
+.btn-reject, .btn-cancel { background-image: linear-gradient(to right, #cb2d3e, #ef473a); }
+.btn-gold { background-image: linear-gradient(to right, #f1c40f, #f39c12); color: #333; }
+
+/* --- 6. TABLES (Dashboard) --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden; /* For rounded corners */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+thead {
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: white;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+tr {
+    transition: background 0.3s;
+}
+
+tr:hover {
+    background-color: #f1f4f8; /* Highlight row on hover */
+    transform: scale(1.01); /* Slight pop */
+}
+
+/* --- 7. CARDS (Packages) --- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card-hover-effect {
+    transition: all 0.4s ease;
+}
+
+.card-hover-effect:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+/* --- 8. HERO SECTION (Landing Page) --- */
+.hero {
+    /* We override the global bg for the hero specific image */
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-attachment: fixed; /* Parallax effect */
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+    border-radius: 0 0 30px 30px;
+    animation: fadeIn 1.5s ease;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    animation: fadeInUp 1s ease 0.2s backwards;
+    color: white;
+}
+
+.hero p {
+    font-size: 1.5rem;
+    animation: fadeInUp 1s ease 0.4s backwards;
+}
+
+.cta-buttons {
+    animation: fadeInUp 1s ease 0.6s backwards;
+}
+
+/* --- 9. FLASH MESSAGES --- */
+.msg {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    animation: slideInLeft 0.5s ease-out;
+}
+.error { background: #fee2e2; color: #991b1b; border-left: 5px solid #ef4444; }
+.success { background: #d1fae5; color: #065f46; border-left: 5px solid #10b981; }

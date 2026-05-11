@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+    <h2>Edit Booking #{{ booking['id'] }}</h2>
+    <form method="POST">
+        <label>Guests (Current: {{ booking['guest_count'] }}):</label>
+        <input type="number" name="guests" value="{{ booking['guest_count'] }}" required><br>
+
+        <label>Package (Current: {{ booking['package_type'] }}):</label>
+        <select name="package">
+            <option value="Veg">Veg</option>
+            <option value="NonVeg">Non-Veg</option>
+        </select><br>
+
+        <label>Services (Reselect all required):</label><br>
+        <input type="checkbox" name="services" value="Decoration"> Decoration<br>
+        <input type="checkbox" name="services" value="Music"> Music<br>
+        <input type="checkbox" name="services" value="Photography"> Photography<br>
+
+        <button type="submit">Update Booking</button>
+    </form>
+    <a href="/dashboard">Back</a>
+</body>
+</html>

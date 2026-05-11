@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Confirmed</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .receipt-box { border: 2px dashed #28a745; padding: 20px; background: #e9f7ef; margin-bottom: 20px; }
+        .feedback-box { background: #f8f9fa; padding: 20px; border-radius: 8px; border: 1px solid #ddd; }
+        textarea { width: 100%; padding: 10px; margin-top: 10px; border-radius: 4px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+    <div class="container" style="width: 500px;">
+        <h2 style="color: #28a745;">Booking Successful!</h2>
+        
+        <div class="receipt-box">
+            <h3>Receipt Details</h3>
+            <p><strong>Total Price:</strong> ₹{{ price }}</p>
+            {% if emi %}
+                <p><strong>Monthly EMI:</strong> ₹{{ emi }} / month</p>
+            {% else %}
+                <p><strong>Payment:</strong> Full Payment</p>
+            {% endif %}
+            <p><small>You can view this status in your <a href="/dashboard">Dashboard</a>.</small></p>
+        </div>
+
+        <hr>
+
+        <div class="feedback-box">
+            <h3>How was your booking experience?</h3>
+            <form action="/submit_feedback" method="POST">
+                <textarea name="message" rows="4" placeholder="Write your feedback here..." required></textarea>
+                <button type="submit" style="background-color: #007bff; margin-top: 10px;">Submit Feedback</button>
+            </form>
+            <br>
+            <a href="/dashboard" style="text-decoration: none; color: #666;">Skip & Go to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

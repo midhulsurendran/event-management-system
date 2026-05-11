@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+    <h2>Cancel Booking</h2>
+    <p>Are you sure you want to cancel? This cannot be undone.</p>
+    <form method="POST">
+        <label>Reason for Cancellation:</label><br>
+        <textarea name="reason" rows="4" cols="50" required placeholder="e.g., Change of plans..."></textarea><br>
+        <button type="submit" style="background-color: red;">Confirm Cancellation</button>
+    </form>
+    <a href="/dashboard">Go Back</a>
+</body>
+</html>

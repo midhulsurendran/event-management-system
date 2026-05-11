@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>{{ pkg['name'] }} Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .details-header { background: #4e54c8; color: white; padding: 40px; text-align: center; border-radius: 10px 10px 0 0; }
+        .feature-list { list-style: none; padding: 0; }
+        .feature-list li { background: #f9f9f9; padding: 15px; margin-bottom: 10px; border-left: 5px solid #4e54c8; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="details-header">
+            <h1>{{ pkg['name'] }}</h1>
+            <h2>Base Price: ₹{{ pkg['price'] }}</h2>
+        </div>
+
+        <div style="padding: 30px;">
+            <h3>What's Included?</h3>
+            <p>This exclusive package includes everything you need for a perfect {{ pkg['name'] }}.</p>
+            
+            <ul class="feature-list">
+                {% for feature in pkg['features'].split(' | ') %}
+                <li>✨ {{ feature }}</li>
+                {% endfor %}
+            </ul>
+
+            <div style="margin-top: 30px; text-align: center;">
+                <a href="/book" class="btn btn-approve" style="padding: 15px 40px; font-size: 1.2em;">Book This Event Now</a>
+                <br><br>
+                <a href="/packages" style="color: #666;">&larr; Back to Packages</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

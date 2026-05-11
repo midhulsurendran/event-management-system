@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Event Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Specific Styles for Landing Page */
+        body { margin: 0; padding: 0; background: #f4f7f6; }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            border-radius: 0 0 50px 50px; /* Curve at bottom */
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .hero h1 { 
+            font-size: 3.5rem; 
+            margin-bottom: 10px; 
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.7); 
+            font-weight: 800;
+        }
+        .hero p { 
+            font-size: 1.3rem; 
+            margin-bottom: 40px; 
+            opacity: 0.95; 
+            max-width: 600px;
+        }
+
+        .cta-buttons { 
+            display: flex; 
+            gap: 20px; 
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .btn-large {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary { background: #4e54c8; color: white; border: 2px solid #4e54c8; }
+        .btn-secondary { background: transparent; color: white; border: 2px solid white; }
+        .btn-gold { background: #f1c40f; color: #333; border: 2px solid #f1c40f; }
+
+        .btn-large:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        .btn-secondary:hover { background: white; color: #333; }
+
+        /* Feature Cards */
+        .features {
+            display: flex;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto 80px auto;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 0 20px;
+        }
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .feature-card:hover { transform: translateY(-10px); }
+        .feature-icon { font-size: 3rem; margin-bottom: 20px; }
+        
+        .footer {
+            background: #2c3e50;
+            color: #ecf0f1;
+            text-align: center;
+            padding: 30px;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1>Plan Your Dream Event</h1>
+        <p>From Weddings to Corporate Meetings, we manage every detail so you can enjoy the moment.</p>
+        
+        <div class="cta-buttons">
+            {% if session.get('user_id') %}
+                <a href="/dashboard" class="btn-large btn-primary">Go to Dashboard</a>
+                <a href="/packages" class="btn-large btn-gold">Browse Packages</a>
+                <a href="/logout" class="btn-large btn-secondary">Logout</a>
+            {% else %}
+                <a href="/login" class="btn-large btn-primary">Login</a>
+                <a href="/register" class="btn-large btn-secondary">Register</a>
+                <a href="/packages" class="btn-large btn-gold">View Packages</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="container" style="background: transparent; box-shadow: none; margin-top: -20px;">
+        <h2 style="text-align: center; border: none; margin-bottom: 50px; font-size: 2.5rem; color: #333;">Why Choose Us?</h2>
+        
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h3>Smart Booking</h3>
+                <p>Select your date, venue, and guest count in seconds with our instant availability checker.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Transparent Pricing</h3>
+                <p>Get real-time cost estimates. No hidden fees. Flexible EMI payment options available.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3>Premium Services</h3>
+                <p>We partner with top-tier decorators, caterers, and photographers to make your event shine.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2024 Event Management System. Final Year Project.</p>
+        <p style="font-size: 0.9em; opacity: 0.7;">Designed with ❤️ using Python Flask</p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - EMS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div>
+                <h2>Welcome, {{ name }}!</h2>
+                <p style="color: #666;">Here is an overview of your event bookings.</p>
+            </div>
+            <div>
+                <a href="/book" class="btn">＋ Book New Event</a>
+                <a href="/logout" class="btn btn-cancel" style="background: #333;">Logout</a>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="msg success">{{ messages[0] }}</div>
+            {% endif %}
+        {% endwith %}
+
+        {% if bookings %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Event</th>
+                    <th>Date</th>
+                    <th>Venue</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in bookings %}
+                <tr>
+                    <td>#{{ b['id'] }}</td>
+                    <td>
+                        <strong>{{ b['event_type'] }}</strong><br>
+                        <small>{{ b['package_type'] }} | {{ b['guest_count'] }} Guests</small>
+                    </td>
+                    <td>{{ b['date'] }}</td>
+                    <td>{{ b['venue'] }}</td>
+                    <td>₹{{ b['total_price'] }}</td>
+                    
+                    <td class="status-{{ b['status']|lower }}">
+                        {{ b['status'] }}
+                    </td>
+
+                    <td>
+                        {% if b['status'] == 'Pending' %}
+                            <a href="/edit/{{ b['id'] }}" class="btn btn-edit" style="padding: 5px 10px; font-size: 0.8em;">Edit</a>
+                            <a href="/cancel/{{ b['id'] }}" class="btn btn-cancel" style="padding: 5px 10px; font-size: 0.8em;">Cancel</a>
+                        {% elif b['status'] == 'Confirmed' %}
+                            <span style="color: green;">✔ Ready</span>
+                        {% else %}
+                            <span style="color: #aaa;">Closed</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <div style="text-align: center; padding: 40px; background: #f9f9f9; border-radius: 8px; border: 2px dashed #ddd;">
+                <h3 style="color: #ccc; border: none;">No Bookings Found</h3>
+                <p style="color: #777;">You haven't planned any events yet.</p>
+                <br>
+                <a href="/book" class="btn">Start Planning Now</a>
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
